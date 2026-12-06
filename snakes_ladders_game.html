@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Snakes & Ladders</title>
+    <style>
+        /* 100% Offline Self-Contained Utility & Layout CSS */
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            margin: 0;
+        }
+        button { font-family: inherit; border: 0; cursor: pointer; }
+        button:disabled { cursor: not-allowed; }
+        .hidden { display: none !important; }
+        .fixed { position: fixed; }
+        .absolute { position: absolute; }
+        .relative { position: relative; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-1 { top: 0.25rem; }
+        .left-1 { left: 0.25rem; }
+        .bottom-1 { bottom: 0.25rem; }
+        .right-1 { right: 0.25rem; }
+        .z-10 { z-index: 10; }
+        .z-20 { z-index: 20; }
+        .z-50 { z-index: 50; }
+        .z-\[25\] { z-index: 25; }
+        .z-\[60\] { z-index: 60; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .inline-block { display: inline-block; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-start { justify-content: flex-start; }
+        .shrink-0 { flex-shrink: 0; }
+        .grid { display: grid; }
+        .grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+        .grid-rows-10 { grid-template-rows: repeat(10, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .aspect-square { aspect-ratio: 1 / 1; }
+        .w-full { width: 100%; }
+        .w-5 { width: 1.25rem; }
+        .h-5 { height: 1.25rem; }
+        .w-6 { width: 1.5rem; }
+        .h-6 { height: 1.5rem; }
+        .w-20 { width: 5rem; }
+        .h-20 { height: 5rem; }
+        .w-24 { width: 6rem; }
+        .h-24 { height: 6rem; }
+        .h-32 { height: 8rem; }
+        .min-h-screen { min-height: 100vh; }
+        .max-w-\[96vw\] { max-width: 96vw; }
+        .max-w-\[95vw\] { max-width: 95vw; }
+        .max-w-\[90vw\] { max-width: 90vw; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .p-2 { padding: 0.5rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-\[15px\] { gap: 15px; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-hidden { overflow-x: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .pointer-events-none { pointer-events: none; }
+        .pointer-events-auto { pointer-events: auto; }
+        .select-none { user-select: none; }
+        .cursor-pointer { cursor: pointer; }
+        .cursor-not-allowed { cursor: not-allowed; }
+        .touch-manipulation { touch-action: manipulation; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-black { font-weight: 900; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .text-\[8px\] { font-size: 8px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .text-6xl { font-size: 3.75rem; line-height: 1; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-700 { background-color: #334155; }
+        .bg-slate-600 { background-color: #475569; }
+        .bg-slate-200 { background-color: #e2e8f0; }
+        .bg-white { background-color: #ffffff; }
+        .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+        .bg-black\/90 { background-color: rgba(0, 0, 0, 0.9); }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+        .bg-red-500\/20 { background-color: rgba(239, 68, 68, 0.2); }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-yellow-500 { background-color: #eab308; }
+        .hover\:bg-slate-600:hover { background-color: #475569; }
+        .hover\:bg-slate-500:hover { background-color: #64748b; }
+        .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+        .hover\:bg-yellow-400:hover { background-color: #facc15; }
+        .hover\:bg-blue-500:hover { background-color: #3b82f6; }
+        .hover\:bg-emerald-500:hover { background-color: #10b981; }
+        .hover\:opacity-90:hover { opacity: 0.9; }
+        .text-white { color: #ffffff; }
+        .text-slate-900 { color: #0f172a; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-yellow-400 { color: #facc15; }
+        .text-emerald-400 { color: #34d399; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-red-400 { color: #f87171; }
+        .text-transparent { color: transparent; }
+        .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-from), var(--tw-gradient-to)); }
+        .from-blue-400 { --tw-gradient-from: #60a5fa; }
+        .from-blue-500 { --tw-gradient-from: #3b82f6; }
+        .to-emerald-500 { --tw-gradient-to: #10b981; }
+        .rounded { border-radius: 0.25rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border-width: 1px; border-style: solid; }
+        .border-2 { border-width: 2px; border-style: solid; }
+        .border-4 { border-width: 4px; border-style: solid; }
+        .border-8 { border-width: 8px; border-style: solid; }
+        .border-t-8 { border-top-width: 8px; border-top-style: solid; }
+        .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/20 { border-color: rgba(51, 65, 85, 0.2); }
+        .border-slate-600 { border-color: #475569; }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-yellow-400 { border-color: #facc15; }
+        .border-blue-400 { border-color: #60a5fa; }
+        .border-emerald-500 { border-color: #10b981; }
+        .border-red-500 { border-color: #ef4444; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25), 0 4px 6px -4px rgba(0, 0, 0, 0.25); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3); }
+        .shadow-\[0_0_40px_rgba\(255\,255\,255\,0\.5\)\] { box-shadow: 0 0 40px rgba(255, 255, 255, 0.5); }
+        .shadow-\[0_4px_15px_rgba\(0\,0\,0\,0\.5\)\] { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); }
+        .drop-shadow-sm { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+        .drop-shadow-md { filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.3)); }
+        .drop-shadow-2xl { filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.45)); }
+        .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .opacity-0 { opacity: 0; }
+        .opacity-20 { opacity: 0.2; }
+        .opacity-50 { opacity: 0.5; }
+        .grayscale { filter: grayscale(100%); }
+        .scale-95 { transform: scale(0.95); }
+        .scale-105 { transform: scale(1.05); }
+        .active\:scale-95:active { transform: scale(0.95); }
+        .group:hover .group-hover\:scale-110 { transform: scale(1.1); }
+        .transition { transition: all 0.15s ease-in-out; }
+        .transition-all { transition: all 0.3s ease-in-out; }
+        .transition-transform { transition: transform 0.2s ease-in-out; }
+        .duration-300 { transition-duration: 300ms; }
+        .focus\:outline-none:focus { outline: none; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px #3b82f6; }
+        .focus\:ring-4:focus { box-shadow: 0 0 0 4px #3b82f6; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-15%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+        }
+        .animate-bounce { animation: bounce 1s infinite; }
+
+        @media (min-width: 640px) {
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:max-w-\[85vw\] { max-width: 85vw; }
+        }
+        @media (min-width: 768px) {
+            .md\:top-2 { top: 0.5rem; }
+            .md\:left-2 { left: 0.5rem; }
+            .md\:p-4 { padding: 1rem; }
+            .md\:p-6 { padding: 1.5rem; }
+            .md\:p-8 { padding: 2rem; }
+            .md\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .md\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+            .md\:py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+            .md\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+            .md\:pb-4 { padding-bottom: 1rem; }
+            .md\:my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+            .md\:mb-2 { margin-bottom: 0.5rem; }
+            .md\:mb-8 { margin-bottom: 2rem; }
+            .md\:gap-3 { gap: 0.75rem; }
+            .md\:gap-4 { gap: 1rem; }
+            .md\:gap-6 { gap: 1.5rem; }
+            .md\:w-6 { width: 1.5rem; }
+            .md\:h-6 { height: 1.5rem; }
+            .md\:w-24 { width: 6rem; }
+            .md\:h-24 { height: 6rem; }
+            .md\:w-32 { width: 8rem; }
+            .md\:h-32 { height: 8rem; }
+            .md\:h-40 { height: 10rem; }
+            .md\:max-w-sm { max-width: 24rem; }
+            .md\:max-w-md { max-width: 28rem; }
+            .md\:max-w-lg { max-width: 32rem; }
+            .md\:max-w-2xl { max-width: 42rem; }
+            .md\:rounded-3xl { border-radius: 1.5rem; }
+            .md\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+            .md\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .md\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+            .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+            .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+            .md\:text-5xl { font-size: 3rem; line-height: 1; }
+            .md\:text-6xl { font-size: 3.75rem; line-height: 1; }
+            .md\:text-7xl { font-size: 4.5rem; line-height: 1; }
+            .md\:text-8xl { font-size: 6rem; line-height: 1; }
+        }
+        @media (min-width: 1024px) {
+            .lg\:flex-row { flex-direction: row; }
+            .lg\:justify-center { justify-content: center; }
+            .lg\:max-w-3xl { max-width: 48rem; }
+            .lg\:max-w-sm { max-width: 24rem; }
+            .lg\:gap-8 { gap: 2rem; }
+            .lg\:mt-0 { margin-top: 0; }
+            .lg\:mb-0 { margin-bottom: 0; }
+            .lg\:border-8 { border-width: 8px; }
+            .lg\:w-48 { width: 12rem; }
+            .lg\:h-48 { height: 12rem; }
+            .lg\:text-7xl { font-size: 4.5rem; line-height: 1; }
+            .lg\:text-9xl { font-size: 8rem; line-height: 1; }
+        }
+
+        /* Inline SVG Icon Sizing (matches FontAwesome <i> scaling) */
+        .fa-svg-icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: middle;
+            fill: currentColor;
+        }
+        .fa-svg-dice-pair {
+            width: 1.25em;
+            height: 1em;
+        }
+
+        .token {
+            position: absolute;
+            width: clamp(14px, 4vw, 32px);
+            height: clamp(14px, 4vw, 32px);
+            transform: translate(-50%, -50%);
+            transition: left 0.3s ease-in-out, top 0.3s ease-in-out;
+            z-index: 20;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.8)) drop-shadow(0 0 6px currentColor);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        
+        .modal-active {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+
+        .shield-icon {
+            filter: drop-shadow(0 0 4px #fbbf24);
+        }
+
+        @keyframes chestGlow {
+            0% { box-shadow: inset 0 0 15px rgba(234, 179, 8, 0.5), 0 0 10px rgba(234, 179, 8, 0.5); transform: scale(1); }
+            50% { box-shadow: inset 0 0 25px rgba(234, 179, 8, 0.9), 0 0 25px rgba(234, 179, 8, 0.9); transform: scale(1.08); z-index: 30; }
+            100% { box-shadow: inset 0 0 15px rgba(234, 179, 8, 0.5), 0 0 10px rgba(234, 179, 8, 0.5); transform: scale(1); }
+        }
+        .chest-tile {
+            animation: chestGlow 1.5s infinite ease-in-out;
+            background-color: #fef08a !important;
+            border: 3px solid #eab308 !important;
+        }
+        .chest-tile span.opacity-50 {
+            opacity: 1 !important;
+            font-size: 3rem !important; /* Make chest icon bigger */
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+        }
+        @media (max-width: 768px) {
+            .chest-tile span.opacity-50 {
+                font-size: 2rem !important;
+            }
+        }
+        
+        @keyframes zoomPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            60% { transform: scale(1.4); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-zoom-pop {
+            animation: zoomPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden min-h-screen">
+
+    <!-- Setup Screen -->
+    <div id="setup-screen" class="fixed inset-0 bg-slate-900 z-50 flex flex-col items-center justify-center p-4">
+        <div class="text-6xl mb-4">🏢</div>
+        <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-500 mb-8 drop-shadow-2xl text-center leading-tight">
+            CORPORATE CLIMB<br><span class="text-xl md:text-3xl text-slate-300 font-bold">Business Snakes & Ladders</span>
+        </h1>
+        <div class="bg-slate-800 p-6 md:p-8 rounded-3xl shadow-2xl w-full max-w-[90vw] md:max-w-md flex flex-col gap-4 md:gap-6 border border-slate-700">
+            <h2 class="text-xl md:text-2xl text-white font-bold text-center">Select Board Members</h2>
+            <div class="flex flex-col gap-3 md:gap-4">
+                <button class="w-full py-3 md:py-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-lg md:text-xl text-white font-semibold transition shadow-lg active:scale-95 border border-slate-600 touch-manipulation" onclick="startGame(2)">2 Players</button>
+                <button class="w-full py-3 md:py-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-lg md:text-xl text-white font-semibold transition shadow-lg active:scale-95 border border-slate-600 touch-manipulation" onclick="startGame(3)">3 Players</button>
+                <button class="w-full py-3 md:py-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-lg md:text-xl text-white font-semibold transition shadow-lg active:scale-95 border border-slate-600 touch-manipulation" onclick="startGame(4)">4 Players</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="hidden min-h-screen flex flex-col lg:flex-row items-center justify-start lg:justify-center p-2 sm:p-4 md:p-8 gap-4 lg:gap-8 w-full overflow-hidden">
+        
+        <!-- Board Container -->
+        <div class="w-full max-w-[96vw] sm:max-w-[85vw] md:max-w-2xl lg:max-w-3xl relative aspect-square bg-slate-200 rounded-lg shadow-2xl border-4 lg:border-8 border-slate-800 shrink-0 mx-auto mt-4 lg:mt-0" id="board-container">
+            <div id="board-grid" class="absolute inset-0 grid grid-cols-10 grid-rows-10"></div>
+            <canvas id="overlay-canvas" class="absolute inset-0 pointer-events-none z-10"></canvas>
+            <div id="tokens-container" class="absolute inset-0 pointer-events-none z-20"></div>
+            
+            <!-- Big Board Dice Overlay -->
+            <div id="big-board-dice" class="hidden absolute inset-0 z-[25] flex items-center justify-center pointer-events-none">
+                <div class="w-24 h-24 md:w-32 md:h-32 lg:w-48 lg:h-48 bg-white rounded-3xl text-slate-800 flex items-center justify-center text-5xl md:text-7xl lg:text-9xl shadow-[0_0_40px_rgba(255,255,255,0.5)] border-8 border-slate-300 transition-transform">
+                    <span id="big-dice-icon" class="inline-flex items-center justify-center">
+                        <svg class="fa-svg-icon fa-svg-dice-pair" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M274.9 34.3c-28.1-28.1-73.7-28.1-101.8 0L34.3 173.1c-28.1 28.1-28.1 73.7 0 101.8L173.1 413.7c28.1 28.1 73.7 28.1 101.8 0L413.7 274.9c28.1-28.1 28.1-73.7 0-101.8L274.9 34.3zM200 224a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM96 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 376a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM352 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 120a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm96 328c0 35.3 28.7 64 64 64H576c35.3 0 64-28.7 64-64V256c0-35.3-28.7-64-64-64H461.7c11.6 36 3.1 77-25.4 105.5L320 413.8V448zM480 328a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Win Overlay -->
+            <div id="win-overlay" class="hidden absolute inset-0 bg-black/90 z-50 flex flex-col items-center justify-center backdrop-blur-md p-4">
+                <h2 class="text-6xl md:text-8xl mb-4">🏆</h2>
+                <h3 id="win-text" class="text-3xl md:text-5xl font-black text-white text-center mb-6 md:mb-8 leading-tight"></h3>
+                <button onclick="location.reload()" class="px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-500 to-emerald-500 text-white font-bold rounded-xl text-lg md:text-xl hover:opacity-90 transition pointer-events-auto shadow-lg touch-manipulation">New Fiscal Year (Play Again)</button>
+            </div>
+        </div>
+        
+        <!-- Controls Container -->
+        <div class="flex flex-col items-center w-full max-w-[96vw] sm:max-w-[85vw] md:max-w-md lg:max-w-sm bg-slate-800 p-4 md:p-6 rounded-3xl shadow-xl gap-3 md:gap-4 border border-slate-700 shrink-0 mx-auto mb-8 lg:mb-0">
+            <h1 class="text-xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-500 mb-1 md:mb-2 text-center uppercase tracking-wider">Corporate Climb</h1>
+            
+            <!-- Turn Indicator -->
+            <div class="bg-slate-700 px-4 py-2 md:px-6 md:py-3 rounded-full flex items-center justify-center gap-2 md:gap-3 shadow-inner w-full">
+                <div id="turn-icon" class="w-5 h-5 md:w-6 md:h-6 flex items-center justify-center"></div>
+                <span id="turn-text" class="text-base md:text-lg font-bold">Player's Turn</span>
+            </div>
+
+            <!-- Player Status / Shields -->
+            <div class="w-full bg-slate-900 rounded-xl p-3 border border-slate-700 shadow-inner flex flex-col gap-2" id="player-stats-container">
+                <h3 class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider text-center">Executive Status</h3>
+                <div id="player-stats-list" class="grid grid-cols-2 gap-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+            
+            <!-- Roll Button / Dice -->
+            <button id="roll-btn" class="w-20 h-20 md:w-24 md:h-24 bg-white hover:bg-slate-100 rounded-2xl md:rounded-3xl text-slate-800 flex items-center justify-center text-5xl md:text-6xl lg:text-7xl shadow-[0_4px_15px_rgba(0,0,0,0.5)] border-4 border-slate-300 transform transition active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-500 my-1 md:my-2 mx-auto cursor-pointer relative group touch-manipulation">
+                <span id="small-dice-icon" class="inline-flex items-center justify-center transition-transform group-hover:scale-110">
+                    <svg class="fa-svg-icon fa-svg-dice-pair" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M274.9 34.3c-28.1-28.1-73.7-28.1-101.8 0L34.3 173.1c-28.1 28.1-28.1 73.7 0 101.8L173.1 413.7c28.1 28.1 73.7 28.1 101.8 0L413.7 274.9c28.1-28.1 28.1-73.7 0-101.8L274.9 34.3zM200 224a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM96 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 376a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM352 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 120a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm96 328c0 35.3 28.7 64 64 64H576c35.3 0 64-28.7 64-64V256c0-35.3-28.7-64-64-64H461.7c11.6 36 3.1 77-25.4 105.5L320 413.8V448zM480 328a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+                </span>
+            </button>
+            <p class="text-slate-400 text-xs md:text-sm font-bold uppercase mb-1 md:mb-2 text-center">Tap to Roll</p>
+            
+            <!-- Message Log -->
+            <div class="w-full h-32 md:h-40 bg-slate-900 rounded-xl p-3 md:p-4 overflow-y-auto font-mono text-[10px] md:text-xs mt-1 border border-slate-700 shadow-inner flex flex-col gap-1" id="log-box">
+                <div class="text-slate-500 italic">> Q1 started. Roll the dice to begin!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Treasure Chest Modal -->
+    <div id="chest-modal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl max-w-[90vw] md:max-w-md w-full border-t-8 border-yellow-400 text-center flex flex-col gap-4 md:gap-6 transform transition-all duration-300 scale-95 opacity-0" id="chest-modal-content">
+            <div class="text-5xl md:text-6xl animate-bounce">🧰</div>
+            <h2 class="text-2xl md:text-3xl font-black text-yellow-400 uppercase tracking-wide">Corporate Bonus!</h2>
+            <div class="text-left bg-slate-900 p-3 md:p-4 rounded-xl border border-slate-700">
+                <p id="chest-text-1" class="text-sm md:text-md text-slate-200 font-medium mb-3 flex items-start gap-2">
+                    <span class="text-lg md:text-xl">🛡️</span> <span>You gained a <b>Corporate Shield</b>! It will protect you from the next market crisis (snake).</span>
+                </p>
+                <p id="chest-text-2" class="text-sm md:text-md text-slate-200 font-medium flex items-start gap-2">
+                    <span class="text-lg md:text-xl">🌀</span> <span id="chest-teleport-msg"></span>
+                </p>
+            </div>
+            <button id="chest-ok-btn" class="w-full py-3 bg-yellow-500 hover:bg-yellow-400 text-slate-900 rounded-xl font-black text-base md:text-lg transition shadow-lg touch-manipulation">Collect Bonus</button>
+        </div>
+    </div>
+
+    <!-- Shield Use Modal -->
+    <div id="shield-modal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl max-w-[90vw] md:max-w-sm w-full border-t-8 border-blue-400 text-center flex flex-col gap-3 md:gap-4 transform transition-all duration-300 scale-95 opacity-0" id="shield-modal-content">
+            <div class="text-5xl md:text-6xl">🛡️</div>
+            <h2 class="text-xl md:text-2xl font-black text-blue-400 uppercase tracking-wide">Crisis Averted!</h2>
+            <p id="shield-text" class="text-sm md:text-md text-slate-200 font-medium">Your Corporate Shield absorbed the impact of the market crash. You are safe, but the shield is consumed!</p>
+            <button id="shield-ok-btn" class="w-full py-3 mt-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-base md:text-lg transition shadow-lg touch-manipulation">Phew!</button>
+        </div>
+    </div>
+
+    <!-- Ladder Modal -->
+    <div id="ladder-modal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl max-w-[90vw] md:max-w-md w-full border-t-8 border-emerald-500 text-center flex flex-col gap-4 md:gap-6 transform transition-all duration-300 scale-95 opacity-0" id="ladder-modal-content">
+            <div class="text-5xl md:text-6xl">📈</div>
+            <h2 class="text-2xl md:text-3xl font-black text-emerald-400 uppercase tracking-wide">Business Success!</h2>
+            <p id="ladder-text" class="text-base md:text-lg text-slate-200 font-medium"></p>
+            <button id="ladder-ok-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-white font-bold text-base md:text-lg transition shadow-lg touch-manipulation">Capitalize (Climb)</button>
+        </div>
+    </div>
+
+    <!-- Snake Modal -->
+    <div id="snake-modal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-slate-800 p-5 md:p-8 rounded-2xl shadow-2xl max-w-[95vw] md:max-w-lg w-full border-t-8 border-red-500 flex flex-col gap-4 md:gap-6 transform transition-all duration-300 scale-95 opacity-0" id="snake-modal-content">
+            <div class="flex items-center gap-3 md:gap-4 border-b border-slate-700 pb-3 md:pb-4">
+                <div class="text-4xl md:text-5xl">📉</div>
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black text-red-400 uppercase tracking-wide">Market Crisis!</h2>
+                    <p class="text-slate-400 text-xs md:text-sm font-medium mt-1">Answer correctly to save the business.</p>
+                </div>
+            </div>
+            <p id="snake-question" class="text-base md:text-lg text-slate-100 font-bold leading-snug"></p>
+            <div id="snake-options" class="flex flex-col gap-2 md:gap-3">
+                <!-- Buttons generated dynamically -->
+            </div>
+            <div id="snake-feedback" class="hidden text-center text-lg md:text-xl font-black rounded-xl p-3 md:p-4"></div>
+            <button id="snake-continue-btn" class="hidden w-full py-3 md:py-4 bg-slate-600 hover:bg-slate-500 rounded-xl text-white font-bold text-base md:text-lg transition shadow-lg touch-manipulation">Acknowledge</button>
+        </div>
+    </div>
+
+    <script>
+        // --- GAME DATA & CONFIG ---
+        const ladders = [
+            { start: 3, end: 22 }, { start: 8, end: 30 },
+            { start: 28, end: 84 }, { start: 58, end: 77 },
+            { start: 75, end: 86 }, { start: 80, end: 99 }
+            // Note: 90-91 ladder removed as requested
+        ];
+
+        const snakes = [
+            { start: 17, end: 7 }, { start: 54, end: 34 },
+            { start: 62, end: 19 }, { start: 64, end: 60 },
+            { start: 87, end: 24 }, { start: 93, end: 73 },
+            { start: 95, end: 75 }, { start: 98, end: 79 },
+            { start: 36, end: 6 }, { start: 48, end: 26 },
+            { start: 45, end: 15 }, { start: 72, end: 50 } // Added extra snakes
+        ];
+
+        const chests = [27, 52, 76]; // Treasure Chest Locations
+
+        const ladderMessages = [
+            "Effective Strategic Planning! You expanded operations into high-growth global markets.",
+            "Successful Joint Venture formed! Shared resources and risks accelerated market entry.",
+            "Philanthropic Responsibility achieved! Strong community goodwill boosted brand equity.",
+            "Sharp Conceptual Skills solved an organization-wide bottleneck!",
+            "Excellent teamwork synergy transformed diverse expertise into peak productivity!",
+            "Proactive Social Responsibility strengthened stakeholder trust and investor confidence.",
+            "Ethical Leadership earned industry recognition and top talent retention.",
+            "Data-driven Programmed Decision systems streamlined daily operations.",
+            "Global Supply Chain optimization lowered costs while maintaining quality.",
+            "Nominal Group Technique produced an innovative breakthrough without groupthink!"
+        ];
+
+        const snakeQuestions = [
+            // Lesson 1: The Nature of Management
+            {
+                q: "In Henry Mintzberg's managerial roles, a manager who resolves unexpected strikes, supply shortages, or sudden PR crises is performing which Decisional Role?",
+                options: ["Disturbance Handler", "Resource Allocator", "Negotiator", "Entrepreneur"],
+                ans: 0
+            },
+            {
+                q: "Which managerial skill becomes MOST critical as a manager advances from first-line supervision to top-level executive leadership?",
+                options: ["Conceptual Skills", "Technical Skills", "Clerical Skills", "Procedural Skills"],
+                ans: 0
+            },
+            {
+                q: "Which of the following is NOT one of the traditional 5 Ms of Management resources?",
+                options: ["Marketing", "Manpower", "Machines", "Methods"],
+                ans: 0
+            },
+            {
+                q: "In the management process, comparing actual organizational performance against established standards and taking corrective action is known as:",
+                options: ["Controlling", "Organizing", "Leading", "Planning"],
+                ans: 0
+            },
+            {
+                q: "When a manager represents the company at ceremonial events, signs legal documents, and welcomes VIP visitors, they are acting in which Interpersonal Role?",
+                options: ["Figurehead", "Liaison", "Spokesperson", "Disseminator"],
+                ans: 0
+            },
+            // Lesson 2: Social Responsibility and Managerial Ethics
+            {
+                q: "According to the Classical (Economic) Model of Corporate Social Responsibility, what is the primary obligation of business management?",
+                options: [
+                    "Use resources efficiently to maximize profits within legal boundaries",
+                    "Distribute corporate profits equally among community charities",
+                    "Prioritize environmental activism over shareholder returns",
+                    "Eliminate all competitive pricing strategies"
+                ],
+                ans: 0
+            },
+            {
+                q: "In Carroll's Pyramid of Corporate Social Responsibility, which level represents voluntary actions taken to improve society's quality of life beyond legal and ethical duties?",
+                options: ["Philanthropic Responsibility", "Ethical Responsibility", "Legal Responsibility", "Economic Responsibility"],
+                ans: 0
+            },
+            {
+                q: "Which ethical framework evaluates whether a business decision is right or wrong based on producing the greatest good for the greatest number of people?",
+                options: ["Utilitarian Approach", "Individualism Approach", "Moral-Rights Approach", "Procedural Justice Approach"],
+                ans: 0
+            },
+            {
+                q: "What is the term for an employee who publicly discloses illegal, unethical, or illegitimate practices occurring within their own organization?",
+                options: ["Whistle-blower", "Ombudsman", "Liaison Officer", "Stakeholder Proxy"],
+                ans: 0
+            },
+            {
+                q: "Under the Socioeconomic View of social responsibility, managers are accountable not only to stockholders but also to:",
+                options: [
+                    "A broader group of stakeholders including employees, customers, and society",
+                    "Only domestic government tax agencies",
+                    "Exclusively foreign institutional investors",
+                    "Solely the board of directors"
+                ],
+                ans: 0
+            },
+            // Lesson 3: International Management and Globalization
+            {
+                q: "Which international market entry strategy involves two or more firms creating a separate, jointly owned business entity to share risks, capital, and local expertise?",
+                options: ["Joint Venture", "Direct Exporting", "Licensing", "Franchising"],
+                ans: 0
+            },
+            {
+                q: "When a domestic firm grants a foreign company the legal right to manufacture or sell its patented product in exchange for royalties, this strategy is called:",
+                options: ["Licensing", "Greenfield Investment", "Global Outsourcing", "Turnkey Contracting"],
+                ans: 0
+            },
+            {
+                q: "In Hofstede's cultural dimensions, what does high 'Power Distance' indicate about a country's workplace culture?",
+                options: [
+                    "Employees accept unequal distribution of authority and strong hierarchy",
+                    "Organizations avoid formal rules and prefer flat structures",
+                    "Decisions are always made through unanimous consensus",
+                    "Individual achievement is valued strictly over group loyalty"
+                ],
+                ans: 0
+            },
+            {
+                q: "What is the primary distinction between a 'Tariff' and an 'Import Quota' in international trade barriers?",
+                options: [
+                    "A tariff is a tax on imported goods, whereas a quota limits the physical quantity imported",
+                    "A tariff bans all trade, whereas a quota subsidizes domestic exporters",
+                    "A tariff applies only to services, whereas a quota applies only to raw materials",
+                    "A tariff is voluntary, whereas a quota is set by private corporations"
+                ],
+                ans: 0
+            },
+            {
+                q: "An executive who believes their home country's management practices and values are automatically superior in all foreign subsidiaries exhibits:",
+                options: ["Ethnocentrism", "Polycentrism", "Geocentrism", "Cultural Relativism"],
+                ans: 0
+            },
+            // Lesson 4: Decision Making
+            {
+                q: "Which group decision-making technique requires members to write down ideas independently before presenting and voting on them to prevent dominant personalities from taking over?",
+                options: ["Nominal Group Technique", "Unstructured Brainstorming", "Groupthink", "Devil's Advocacy"],
+                ans: 0
+            },
+            {
+                q: "What is 'Bounded Rationality' in managerial decision making?",
+                options: [
+                    "Managers make rational choices within the limits of incomplete information, time, and cognitive capacity",
+                    "Managers always gather 100% of possible data to find the mathematically optimal solution",
+                    "Managers rely purely on superstition rather than logical analysis",
+                    "Managers delegate every complex problem to automated software"
+                ],
+                ans: 0
+            },
+            {
+                q: "When a manager selects the first alternative that meets minimum acceptable criteria rather than searching exhaustively for the absolute best option, they are:",
+                options: ["Satisficing", "Optimizing", "Escalating Commitment", "Benchmarking"],
+                ans: 0
+            },
+            {
+                q: "Which cognitive bias occurs when a manager continues pouring money into a failing project simply because significant resources have already been invested?",
+                options: ["Escalation of Commitment", "Confirmation Bias", "Availability Heuristic", "Anchoring Effect"],
+                ans: 0
+            },
+            {
+                q: "What is 'Groupthink' in organizational teamwork?",
+                options: [
+                    "The desire for group harmony overrides critical evaluation, leading to flawed decisions",
+                    "Cross-functional teams combining diverse skills to solve a crisis",
+                    "The structured use of anonymous surveys to reach expert consensus",
+                    "Assigning a team member to intentionally challenge every assumption"
+                ],
+                ans: 0
+            }
+        ];
+
+        // Fisher-Yates Shuffle (uniform, unbiased randomization)
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Non-repeating shuffled decks for questions and ladder messages
+        let questionDeck = [];
+        let lastQuestionIndex = -1;
+        let ladderDeck = [];
+        let lastLadderIndex = -1;
+
+        function refillDeck(length, lastIdx) {
+            const deck = Array.from({ length }, (_, i) => i);
+            shuffleArray(deck);
+            // Prevent the very next popped item (end of array) from repeating the last shown item
+            if (length > 1 && deck[deck.length - 1] === lastIdx) {
+                [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+            }
+            return deck;
+        }
+
+        function getNextQuestion() {
+            if (questionDeck.length === 0) {
+                questionDeck = refillDeck(snakeQuestions.length, lastQuestionIndex);
+            }
+            const idx = questionDeck.pop();
+            lastQuestionIndex = idx;
+            return snakeQuestions[idx];
+        }
+
+        function getNextLadderMessage() {
+            if (ladderDeck.length === 0) {
+                ladderDeck = refillDeck(ladderMessages.length, lastLadderIndex);
+            }
+            const idx = ladderDeck.pop();
+            lastLadderIndex = idx;
+            return ladderMessages[idx];
+        }
+
+        // Player configurations
+        const playerColors = ['#facc15', '#ef4444', '#3b82f6', '#22c55e']; // Yellow, Red, Blue, Green
+        const playerNames = ['Yellow', 'Red', 'Blue', 'Green'];
+        
+        // Exact Offline Inline SVGs matching FontAwesome 6 Solid (user-tie & dice-one..dice-six)
+        function getUserTieSVG(extraClass = '', inlineStyle = '') {
+            return `<svg class="fa-svg-icon ${extraClass}" style="${inlineStyle}" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zM178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3C0 383.8 79.8 304 178.3 304zM156 304l68 156 68-156H156z"/><path fill="currentColor" d="M202 304h44l-10 34h-24l-10-34zm11 42h22l10 86-21 30-21-30 10-86z"/></svg>`;
+        }
+
+        const diceSVGs = [
+            // 1: fa-dice-one
+            `<svg class="fa-svg-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM224 224a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>`,
+            // 2: fa-dice-two
+            `<svg class="fa-svg-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM128 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>`,
+            // 3: fa-dice-three
+            `<svg class="fa-svg-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM128 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM224 224a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>`,
+            // 4: fa-dice-four
+            `<svg class="fa-svg-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM128 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM128 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>`,
+            // 5: fa-dice-five
+            `<svg class="fa-svg-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM128 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM224 224a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM128 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>`,
+            // 6: fa-dice-six
+            `<svg class="fa-svg-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM128 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM128 224a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 224a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM128 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM320 320a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>`
+        ];
+
+        // Human Icon SVG (Offline-ready)
+        const humanIconSVG = getUserTieSVG('drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]', 'font-size: clamp(14px, 4vw, 32px);');
+
+        let players = [];
+        let turnIndex = 0;
+        let isAnimating = false;
+
+        // Board configurations (Vibrant Colors & Business Icons)
+        const cellColors = ['#fca5a5', '#fdba74', '#fde047', '#86efac', '#93c5fd', '#d8b4fe', '#f9a8d4']; 
+        const businessIcons = ['🏢', '💼', '📈', '🤝', '💻', '🏦', '📊', '💵', '📋', '🎯'];
+
+        const boardContainer = document.getElementById('board-container');
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+        // --- SETUP LOGIC ---
+        window.onload = () => {
+            buildBoard();
+        };
+
+        function buildBoard() {
+            const grid = document.getElementById('board-grid');
+            grid.innerHTML = '';
+            
+            let visualOrder = [];
+            // Generate board in Boustrophedon (zig-zag) order from top-left (100) to bottom-left (1)
+            for (let row = 9; row >= 0; row--) {
+                let rowCells = [];
+                for (let col = 0; col < 10; col++) {
+                    let cellNum = row * 10 + 1 + col;
+                    rowCells.push(cellNum);
+                }
+                if (row % 2 !== 0) rowCells.reverse(); 
+                visualOrder.push(...rowCells);
+            }
+
+            visualOrder.forEach((num) => {
+                const cell = document.createElement('div');
+                cell.className = 'relative flex items-center justify-center border border-slate-700/20 box-border overflow-hidden';
+                
+                const colorIndex = (num - 1) % cellColors.length;
+                let icon = businessIcons[(num - 1) % businessIcons.length];
+                
+                // Override icon if it's a treasure chest
+                if (chests.includes(num)) {
+                    icon = '🧰';
+                    cell.classList.add('chest-tile');
+                } else {
+                    cell.style.backgroundColor = cellColors[colorIndex];
+                }
+                
+                cell.innerHTML = `
+                    <span class="absolute top-1 left-1 md:top-2 md:left-2 text-[10px] md:text-sm font-black text-slate-800 drop-shadow-md z-10">
+                        ${num}
+                    </span>
+                    <span class="text-2xl md:text-4xl opacity-50 select-none">${icon}</span>
+                    ${num === 100 ? `<span class="absolute bottom-1 right-1 text-[8px] md:text-xs font-black text-white bg-emerald-500 px-1.5 py-0.5 rounded shadow-sm z-10">FINISH</span>` : ''}
+                `;
+                cell.id = `cell-${num}`;
+                grid.appendChild(cell);
+            });
+        }
+
+        function startGame(numPlayers) {
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            
+            players = [];
+            document.getElementById('tokens-container').innerHTML = '';
+            
+            for(let i = 0; i < numPlayers; i++) {
+                players.push({ id: i, name: playerNames[i], color: playerColors[i], pos: 0, shield: false });
+                const token = document.createElement('div');
+                token.id = `token-${i}`;
+                token.className = 'token flex items-center justify-center';
+                token.style.color = playerColors[i];
+                token.innerHTML = humanIconSVG;
+                document.getElementById('tokens-container').appendChild(token);
+            }
+            
+            turnIndex = 0;
+            updateTurnUI();
+            updatePlayerStatsUI();
+            
+            // Allow DOM to layout properly before drawing and positioning
+            setTimeout(() => {
+                drawCanvas();
+                updateTokenPositions();
+            }, 150);
+        }
+
+        // --- GAME LOOP LOGIC ---
+        document.getElementById('roll-btn').addEventListener('click', async () => {
+            if(isAnimating) return;
+            isAnimating = true;
+            document.getElementById('roll-btn').disabled = true;
+            
+            const smallDiceIcon = document.getElementById('small-dice-icon');
+            const bigDiceContainer = document.getElementById('big-board-dice');
+            const bigDiceEl = bigDiceContainer.querySelector('div');
+            const bigDiceIcon = document.getElementById('big-dice-icon');
+            
+            bigDiceContainer.classList.remove('hidden');
+            
+            let diceValue = 1;
+            
+            // Dice Animation
+            for(let i = 0; i < 15; i++) {
+                diceValue = Math.floor(Math.random() * 6) + 1;
+                
+                smallDiceIcon.innerHTML = diceSVGs[diceValue - 1];
+                bigDiceIcon.innerHTML = diceSVGs[diceValue - 1];
+                
+                const rot = Math.random() * 60 - 30;
+                smallDiceIcon.parentElement.style.transform = `rotate(${rot}deg) scale(1.1)`;
+                bigDiceEl.style.transform = `rotate(${rot}deg) scale(${1 + Math.random()*0.2})`;
+                await sleep(50);
+            }
+            
+            // Final settle and pause so players can read the dice
+            smallDiceIcon.parentElement.style.transform = 'rotate(0deg) scale(1)';
+            bigDiceEl.style.transform = 'rotate(0deg) scale(1)';
+            
+            await sleep(1500); // Wait 1.5 seconds before removing the big dice
+            
+            bigDiceContainer.classList.add('hidden');
+            
+            const p = players[turnIndex];
+            logMessage(`<span style="color:${p.color}">${p.name}</span> rolled a <b class="text-white">${diceValue}</b>`);
+            
+            await movePlayer(turnIndex, diceValue);
+        });
+
+        async function movePlayer(pIndex, dice) {
+            const p = players[pIndex];
+            let target = p.pos + dice;
+            let bounceTarget = null;
+            
+            // Handle overshooting 100 (Bounce back rule)
+            if (target > 100) {
+                const excess = target - 100;
+                bounceTarget = 100 - excess;
+                target = 100;
+            }
+            
+            // Step-by-step forward animation
+            for (let step = p.pos + 1; step <= target; step++) {
+                p.pos = step;
+                updateTokenPositions();
+                await sleep(300);
+            }
+            
+            // Step-by-step bounce back animation
+            if (bounceTarget !== null) {
+                logMessage(`${p.name} bounced back!`);
+                for (let step = 99; step >= bounceTarget; step--) {
+                    p.pos = step;
+                    updateTokenPositions();
+                    await sleep(300);
+                }
+            }
+            
+            await sleep(300);
+            
+            // Check for Board Mechanics (Chest -> Snake -> Ladder)
+            const isChest = chests.includes(p.pos);
+            const snake = snakes.find(s => s.start === p.pos);
+            const ladder = ladders.find(l => l.start === p.pos);
+            
+            if (isChest) {
+                // Treasure Chest Mechanic
+                const bonusType = Math.random() < 0.5 ? 'shield' : 'teleport';
+                
+                if (bonusType === 'shield') {
+                    p.shield = true;
+                    logMessage(`🎁 <span style="color:${p.color}">${p.name}</span> found a Corporate Bonus! Gained a Shield.`);
+                    updatePlayerStatsUI();
+                    await showChestModal('shield', null, null, null);
+                } else {
+                    let opponents = players.filter(pl => pl.id !== p.id);
+                    let randomOpp = opponents[Math.floor(Math.random() * opponents.length)];
+                    let randomTile = Math.floor(Math.random() * 100) + 1;
+                    
+                    randomOpp.pos = randomTile;
+                    
+                    logMessage(`🎁 <span style="color:${p.color}">${p.name}</span> found a Corporate Bonus! Hostile Relocation triggered.`);
+                    logMessage(`🌀 <span style="color:${randomOpp.color}">${randomOpp.name}</span> was relocated to tile ${randomTile}!`);
+                    
+                    await showChestModal('teleport', randomOpp.name, randomTile, randomOpp.color);
+                    updateTokenPositions(); // Immediately update the teleported opponent
+                }
+                await sleep(500);
+            }
+            
+            if (snake) {
+                logMessage(`⚠️ Market volatility! <span style="color:${p.color}">${p.name}</span> encountered a crisis!`);
+                
+                if (p.shield) {
+                    p.shield = false;
+                    updatePlayerStatsUI();
+                    logMessage(`🛡️ <span style="color:${p.color}">${p.name}</span> used a Corporate Shield to bypass the crisis!`);
+                    await showShieldModal();
+                } else {
+                    const randomQ = getNextQuestion();
+                    const answeredCorrectly = await showSnakeModal(randomQ);
+                    
+                    if (answeredCorrectly) {
+                        logMessage(`✅ Correct! <span style="color:${p.color}">${p.name}</span> dodged the snake and stayed at ${p.pos}.`);
+                    } else {
+                        logMessage(`📉 Wrong! Sliding down. <span style="color:${p.color}">${p.name}</span> fell to ${snake.end}.`);
+                        p.pos = snake.end;
+                        updateTokenPositions();
+                        await sleep(600);
+                    }
+                }
+            } else if (ladder) {
+                logMessage(`📈 Opportunity! <span style="color:${p.color}">${p.name}</span> found a business ladder!`);
+                const randomMsg = getNextLadderMessage();
+                await showLadderModal(randomMsg);
+                
+                logMessage(`🪜 <span style="color:${p.color}">${p.name}</span> climbed up to ${ladder.end}!`);
+                p.pos = ladder.end;
+                updateTokenPositions();
+                await sleep(600);
+            }
+            
+            // Check win
+            if (p.pos === 100) {
+                logMessage(`🎉 <b style="color:${p.color}">${p.name.toUpperCase()} IS THE NEW CEO!</b> 🎉`);
+                showWinOverlay(p);
+                return; // End game, do not unlock turn
+            }
+            
+            // Next Turn
+            turnIndex = (turnIndex + 1) % players.length;
+            updateTurnUI();
+            isAnimating = false;
+            document.getElementById('roll-btn').disabled = false;
+        }
+
+        // --- MODAL LOGIC ---
+        function showChestModal(type, oppName, tile, oppColor) {
+            return new Promise(async resolve => {
+                const modal = document.getElementById('chest-modal');
+                const content = document.getElementById('chest-modal-content');
+                const text1 = document.getElementById('chest-text-1');
+                const text2 = document.getElementById('chest-text-2');
+                const teleportMsg = document.getElementById('chest-teleport-msg');
+                const btn = document.getElementById('chest-ok-btn');
+                
+                if (type === 'shield') {
+                    text1.classList.remove('hidden');
+                    text2.classList.add('hidden');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    text1.classList.add('hidden');
+                    text2.classList.remove('hidden');
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+                
+                btn.onclick = () => {
+                    content.classList.remove('modal-active');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        resolve();
+                    }, 300);
+                };
+
+                modal.classList.remove('hidden');
+                void modal.offsetWidth; // trigger reflow
+                content.classList.add('modal-active');
+
+                if (type === 'teleport') {
+                    // Fast rolling number animation before revealing destination
+                    for(let i = 0; i < 20; i++) {
+                        let tempNum = Math.floor(Math.random() * 100) + 1;
+                        teleportMsg.innerHTML = `<b>Hostile Relocation!</b><br>Competitor <b style="color:${oppColor}">${oppName}</b> is relocating to tile... <br><span class="text-4xl md:text-5xl font-black text-yellow-400 inline-block mt-2 drop-shadow-md">${tempNum}</span>`;
+                        await sleep(50);
+                    }
+                    teleportMsg.innerHTML = `<b>Hostile Relocation!</b><br>Competitor <b style="color:${oppColor}">${oppName}</b> was relocated to tile <br><span class="text-4xl md:text-5xl font-black text-yellow-400 inline-block mt-2 drop-shadow-md animate-zoom-pop">${tile}</span>!`;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            });
+        }
+
+        function showShieldModal() {
+            return new Promise(resolve => {
+                const modal = document.getElementById('shield-modal');
+                const content = document.getElementById('shield-modal-content');
+                const btn = document.getElementById('shield-ok-btn');
+                
+                btn.onclick = () => {
+                    content.classList.remove('modal-active');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        resolve();
+                    }, 300);
+                };
+
+                modal.classList.remove('hidden');
+                void modal.offsetWidth;
+                content.classList.add('modal-active');
+            });
+        }
+
+        function showLadderModal(message) {
+            return new Promise(resolve => {
+                const modal = document.getElementById('ladder-modal');
+                const content = document.getElementById('ladder-modal-content');
+                const text = document.getElementById('ladder-text');
+                const btn = document.getElementById('ladder-ok-btn');
+                
+                text.innerText = message;
+                
+                btn.onclick = () => {
+                    content.classList.remove('modal-active');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        resolve();
+                    }, 300);
+                };
+
+                modal.classList.remove('hidden');
+                void modal.offsetWidth; // trigger reflow
+                content.classList.add('modal-active');
+            });
+        }
+
+        function showSnakeModal(q) {
+            return new Promise(resolve => {
+                const modal = document.getElementById('snake-modal');
+                const content = document.getElementById('snake-modal-content');
+                const qText = document.getElementById('snake-question');
+                const optionsContainer = document.getElementById('snake-options');
+                const feedback = document.getElementById('snake-feedback');
+                const continueBtn = document.getElementById('snake-continue-btn');
+                
+                qText.innerText = q.q;
+                optionsContainer.innerHTML = '';
+                feedback.classList.add('hidden');
+                continueBtn.classList.add('hidden');
+                optionsContainer.classList.remove('hidden');
+                
+                let answeredCorrectly = false;
+                
+                // Randomize options using Fisher-Yates shuffle
+                let randomizedOptions = shuffleArray([...q.options]);
+                let correctString = q.options[q.ans];
+
+                randomizedOptions.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full p-3 md:p-4 bg-slate-700 hover:bg-slate-600 text-left rounded-xl text-white font-medium transition border border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm text-sm md:text-base touch-manipulation";
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        optionsContainer.classList.add('hidden');
+                        feedback.classList.remove('hidden');
+                        continueBtn.classList.remove('hidden');
+                        
+                        if (opt === correctString) {
+                            answeredCorrectly = true;
+                            feedback.innerText = "Correct! You dodged the snake.";
+                            feedback.className = "text-center text-xl md:text-2xl font-black rounded-xl p-4 bg-emerald-500/20 text-emerald-400 border-2 border-emerald-500 shadow-inner";
+                        } else {
+                            answeredCorrectly = false;
+                            feedback.innerText = "Wrong! Sliding down.";
+                            feedback.className = "text-center text-xl md:text-2xl font-black rounded-xl p-4 bg-red-500/20 text-red-400 border-2 border-red-500 shadow-inner";
+                        }
+                    };
+                    optionsContainer.appendChild(btn);
+                });
+
+                continueBtn.onclick = () => {
+                    content.classList.remove('modal-active');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        resolve(answeredCorrectly);
+                    }, 300);
+                };
+
+                modal.classList.remove('hidden');
+                void modal.offsetWidth; // trigger reflow
+                content.classList.add('modal-active');
+            });
+        }
+
+
+        // --- UI UPDATES ---
+        function updateTurnUI() {
+            const p = players[turnIndex];
+            const turnIcon = document.getElementById('turn-icon');
+            turnIcon.style.color = p.color;
+            turnIcon.innerHTML = getUserTieSVG('drop-shadow-sm text-xl');
+            document.getElementById('turn-text').innerText = `${p.name}'s Turn`;
+            document.getElementById('turn-text').style.color = p.color;
+            
+            updatePlayerStatsUI(); // Ensure highlight updates on turn change
+        }
+
+        function updatePlayerStatsUI() {
+            const list = document.getElementById('player-stats-list');
+            list.innerHTML = '';
+            
+            players.forEach(p => {
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between px-3 py-2 rounded-lg border transition-all duration-300";
+                
+                const leftSide = document.createElement('div');
+                leftSide.className = "flex items-center gap-[15px]";
+                
+                const iconWrapper = document.createElement('div');
+                iconWrapper.className = "flex items-center justify-center shrink-0 w-6 h-6";
+                iconWrapper.innerHTML = getUserTieSVG('drop-shadow-sm text-xl');
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.className = "text-sm font-bold";
+                nameSpan.innerText = p.name;
+                
+                // Highlight logic for active player
+                if (players.length > 0 && p.id === players[turnIndex].id) {
+                    item.style.backgroundColor = p.color;
+                    item.style.borderColor = p.color;
+                    item.style.boxShadow = `0 0 16px ${p.color}`;
+                    item.classList.add('scale-105', 'z-10');
+                    
+                    // Contrast logic to keep text visible
+                    const isLightColor = p.color === '#facc15' || p.color === '#22c55e'; // Yellow or Green
+                    const textColor = isLightColor ? '#0f172a' : '#ffffff';
+                    
+                    item.style.color = textColor;
+                    iconWrapper.style.color = textColor;
+                    nameSpan.style.color = textColor;
+                } else {
+                    item.style.backgroundColor = '#1e293b'; // bg-slate-800
+                    item.style.borderColor = '#334155'; // border-slate-700
+                    item.style.boxShadow = 'none';
+                    item.classList.remove('scale-105', 'z-10');
+                    
+                    iconWrapper.style.color = p.color;
+                    nameSpan.style.color = p.color;
+                }
+                
+                leftSide.appendChild(iconWrapper);
+                leftSide.appendChild(nameSpan);
+                
+                const rightSide = document.createElement('div');
+                if (p.shield) {
+                    rightSide.innerHTML = '<span class="text-sm shield-icon" title="Shield Active">🛡️</span>';
+                } else {
+                    rightSide.innerHTML = '<span class="text-sm opacity-20 grayscale" title="No Shield">🛡️</span>';
+                }
+                
+                item.appendChild(leftSide);
+                item.appendChild(rightSide);
+                list.appendChild(item);
+            });
+        }
+
+        function showWinOverlay(winner) {
+            const overlay = document.getElementById('win-overlay');
+            const winText = document.getElementById('win-text');
+            winText.innerHTML = `<span style="color:${winner.color}">${winner.name}</span><br>Becomes the CEO!`;
+            overlay.classList.remove('hidden');
+        }
+
+        function logMessage(msg) {
+            const box = document.getElementById('log-box');
+            const el = document.createElement('div');
+            el.innerHTML = `> ${msg}`;
+            el.className = "text-slate-300 leading-tight";
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function updateTokenPositions() {
+            if(players.length === 0) return;
+            const boardRect = boardContainer.getBoundingClientRect();
+            
+            // Count players in each cell to manage overlaps
+            const cellCounts = {};
+            players.forEach(p => { if (p.pos > 0) cellCounts[p.pos] = (cellCounts[p.pos] || 0) + 1; });
+            const currentCounts = {};
+            
+            players.forEach(p => {
+                const token = document.getElementById(`token-${p.id}`);
+                let left, top;
+                
+                if (p.pos === 0) {
+                    // Position at bottom-left corner before entering board
+                    left = 24 + p.id * 24;
+                    top = boardRect.height - 24;
+                } else {
+                    const cell = document.getElementById(`cell-${p.pos}`);
+                    if(!cell) return;
+                    const cellRect = cell.getBoundingClientRect();
+                    
+                    left = cellRect.left - boardRect.left + cellRect.width / 2;
+                    top = cellRect.top - boardRect.top + cellRect.height / 2;
+                    
+                    // Offset overlapping tokens radially
+                    currentCounts[p.pos] = (currentCounts[p.pos] || 0) + 1;
+                    const total = cellCounts[p.pos];
+                    if (total > 1) {
+                        const offsetIdx = currentCounts[p.pos] - 1;
+                        const angle = (offsetIdx / total) * Math.PI * 2 + Math.PI/4;
+                        const radius = cellRect.width * 0.25; 
+                        left += Math.cos(angle) * radius;
+                        top += Math.sin(angle) * radius;
+                    }
+                }
+                
+                token.style.left = `${left}px`;
+                token.style.top = `${top}px`;
+            });
+        }
+
+        // --- DRAWING LOGIC (CANVAS) ---
+        function drawCanvas() {
+            const canvas = document.getElementById('overlay-canvas');
+            const boardRect = boardContainer.getBoundingClientRect();
+            if(boardRect.width === 0) return;
+            
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = boardRect.width * dpr;
+            canvas.height = boardRect.height * dpr;
+            canvas.style.width = `${boardRect.width}px`;
+            canvas.style.height = `${boardRect.height}px`;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, boardRect.width, boardRect.height);
+            
+            const getCenter = (num) => {
+                const cell = document.getElementById(`cell-${num}`);
+                if(!cell) return {x:0, y:0};
+                const rect = cell.getBoundingClientRect();
+                return {
+                    x: rect.left - boardRect.left + rect.width / 2,
+                    y: rect.top - boardRect.top + rect.height / 2
+                };
+            };
+            
+            // Draw Ladders first
+            ladders.forEach(l => {
+                const start = getCenter(l.start);
+                const end = getCenter(l.end);
+                drawLadder(ctx, start.x, start.y, end.x, end.y);
+            });
+            
+            // Draw Snakes
+            snakes.forEach((s) => {
+                const start = getCenter(s.start); // Head location
+                const end = getCenter(s.end);     // Tail location
+                drawSnake(ctx, start.x, start.y, end.x, end.y);
+            });
+        }
+
+        function drawLadder(ctx, startX, startY, endX, endY) {
+            const dx = endX - startX;
+            const dy = endY - startY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            const nx = -dy / distance;
+            const ny = dx / distance;
+            
+            const width = Math.max(16, distance * 0.05);
+            const leftX1 = startX + nx * width/2; const leftY1 = startY + ny * width/2;
+            const leftX2 = endX + nx * width/2;   const leftY2 = endY + ny * width/2;
+            const rightX1 = startX - nx * width/2; const rightY1 = startY - ny * width/2;
+            const rightX2 = endX - nx * width/2;   const rightY2 = endY - ny * width/2;
+            
+            // Rails
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(leftX1, leftY1); ctx.lineTo(leftX2, leftY2);
+            ctx.moveTo(rightX1, rightY1); ctx.lineTo(rightX2, rightY2);
+            ctx.stroke();
+            
+            // Rungs
+            const rungs = Math.floor(distance / 25);
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            for(let i = 1; i <= rungs; i++) {
+                const t = i / (rungs + 1);
+                const px = startX + dx * t;
+                const py = startY + dy * t;
+                ctx.moveTo(px + nx * width/2, py + ny * width/2);
+                ctx.lineTo(px - nx * width/2, py - ny * width/2);
+            }
+            ctx.stroke();
+        }
+
+        function drawSnake(ctx, startX, startY, endX, endY) {
+            const dx = endX - startX;
+            const dy = endY - startY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            const nx = -dy / distance;
+            const ny = dx / distance;
+            
+            const wiggles = Math.max(3, Math.floor(distance / 45));
+            
+            // Shadow
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetX = 3;
+            ctx.shadowOffsetY = 3;
+            
+            // Vibrant gradient
+            const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+            gradient.addColorStop(0, '#ff0055');
+            gradient.addColorStop(0.2, '#ffaa00');
+            gradient.addColorStop(0.4, '#aaff00');
+            gradient.addColorStop(0.6, '#00aaff');
+            gradient.addColorStop(0.8, '#aa00ff');
+            gradient.addColorStop(1, '#ff00aa');
+            
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            
+            // Wavy Body
+            for(let i = 1; i <= wiggles; i++) {
+                const t0 = (i-1)/wiggles;
+                const t1 = i/wiggles;
+                const tc = (t0 + t1)/2;
+                
+                const px1 = startX + dx * t1; const py1 = startY + dy * t1;
+                const pcx = startX + dx * tc; const pcy = startY + dy * tc;
+                
+                const offset = (i % 2 === 0 ? 1 : -1) * (distance * 0.1); 
+                ctx.quadraticCurveTo(pcx + nx * offset, pcy + ny * offset, px1, py1);
+            }
+            
+            ctx.lineWidth = clamp(8, distance * 0.04, 16);
+            ctx.strokeStyle = gradient;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            
+            ctx.shadowColor = 'transparent'; // Reset Shadow
+            
+            // Snake Back Pattern
+            ctx.lineWidth = ctx.lineWidth * 0.3;
+            ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+            ctx.setLineDash([ctx.lineWidth * 2, ctx.lineWidth * 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Head orientation
+            const angle = Math.atan2(dy, dx);
+            ctx.save();
+            ctx.translate(startX, startY);
+            ctx.rotate(angle + Math.PI); 
+            
+            // Head shape
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 16, 12, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff0055';
+            ctx.fill();
+            
+            // Eyes
+            ctx.fillStyle = 'white';
+            ctx.beginPath(); ctx.arc(7, -5, 3.5, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(7, 5, 3.5, 0, Math.PI*2); ctx.fill();
+            
+            ctx.fillStyle = 'black';
+            ctx.beginPath(); ctx.arc(8, -5, 1.5, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(8, 5, 1.5, 0, Math.PI*2); ctx.fill();
+            
+            // Eyebrows
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(3, -8); ctx.lineTo(10, -4);
+            ctx.moveTo(3, 8); ctx.lineTo(10, 4);
+            ctx.stroke();
+            
+            ctx.restore();
+        }
+
+        function clamp(min, val, max) { return Math.min(Math.max(val, min), max); }
+
+        // Responsive redrawing
+        const resizeObserver = new ResizeObserver(() => {
+            if(!document.getElementById('game-screen').classList.contains('hidden')) {
+                drawCanvas();
+                updateTokenPositions();
+            }
+        });
+        resizeObserver.observe(boardContainer);
+    </script>
+</body>
+</html>
